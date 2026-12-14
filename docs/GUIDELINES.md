@@ -89,7 +89,7 @@ pnpm build
 Runs, in order:
 
 1. `vite build` in each `NN/` with `CODEVEMBER_BASE=/codevember-2026/NN/`, copied to `dist/NN/`
-2. generates `dist/index.html`: a white page with a square per day of the month, linked once built, playing its clip or showing its screengrab
+2. generates `dist/index.html`: a white page with a square per day of the month, linked once built, showing its screengrab and playing its clip only while the square is on screen — posters first, nothing off-screen decoded, none at all for `prefers-reduced-motion`
 3. rewrites the table in the root `README.md` between `<!-- days:start -->` and `<!-- days:end -->`
 
 Commit the README change. CI runs the same command on push to `main` and deploys `dist/` to GitHub Pages via Actions. One day failing to build fails the whole deploy, on purpose.
@@ -100,6 +100,6 @@ Live: https://ttillberg.github.io/codevember-2026/
 
 - Code, comments, commit messages in English.
 - Commits: `feat: day 07 hollow`, `fix: 03 resize on mobile`. Lowercase, imperative, short.
-- No typecheck in CI. Vite only transpiles. Run `pnpm -C 07 exec tsc` yourself if you care.
+- No typecheck in CI. Vite only transpiles. `pnpm typecheck` runs `tsc --noEmit` in every day at once, or run `pnpm -C 07 exec tsc` for one.
 - Vite config per day is deliberately duplicated. Don't centralise it.
 - Every day has the title plate, its link the way back to the index. Look, type, black or white, furniture: `docs/DESIGN.md`.

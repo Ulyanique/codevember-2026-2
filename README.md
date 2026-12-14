@@ -47,6 +47,7 @@ Live: https://ttillberg.github.io/codevember-2026/
 pnpm install
 pnpm new 05          # scaffold day 05 from template/
 pnpm -C 05 dev       # dev server for one day
+pnpm typecheck       # tsc --noEmit across every day
 pnpm build           # build every day into dist/, regenerate index + this table
 ```
 
