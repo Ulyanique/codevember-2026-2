@@ -50,7 +50,7 @@ const squares = WORDS.flatMap((word, i) => {
     const label = `<span class="label">${nn} ${escapeHtml(d.word || word)}</span>`;
     const poster = d.screengrab ? `./${d.dir}/screengrab.png` : '';
     const img = d.clip
-      ? `<video src="./${d.dir}/screengrab.mp4"${poster ? ` poster="${poster}"` : ''} autoplay muted loop playsinline preload="auto"></video>`
+      ? `<video src="./${d.dir}/screengrab.mp4"${poster ? ` poster="${poster}"` : ''} muted loop playsinline preload="none"></video>`
       : poster ? `<img src="${poster}" alt="" loading="lazy" />` : '';
     const title = d.description && d.description !== d.word ? ` title="${escapeHtml(d.description)}"` : '';
     return `      <a class="sq${d.screengrab || d.clip ? ' has-img' : ''} ink-${d.ink}" href="./${d.dir}/"${title}>${img}${label}</a>`;
@@ -65,7 +65,10 @@ writeFileSync(
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Codevember 2026</title>
+  <meta name="description" content="One mini project per day during Codevember 2026 — ${dayCount} of 30 experiments by Theo Tillberg." />
   <meta name="author" content="Theo Tillberg" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%231c1c1c%22/%3E%3Crect%20x=%2213%22%20y=%2213%22%20width=%2217%22%20height=%2217%22%20rx=%222%22%20fill=%22%23f4f4f2%22/%3E%3Crect%20x=%2234%22%20y=%2213%22%20width=%2217%22%20height=%2217%22%20rx=%222%22%20fill=%22%23f4f4f2%22/%3E%3Crect%20x=%2213%22%20y=%2234%22%20width=%2217%22%20height=%2217%22%20rx=%222%22%20fill=%22%23f4f4f2%22/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@700&family=Inter:wght@400;600&display=swap" />
@@ -125,6 +128,15 @@ ${squares}
     const d = new Date();
     const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     for (const sq of document.querySelectorAll('.sq.empty[data-date]')) sq.classList.toggle('past', sq.dataset.date < today);
+    // a clip plays only while its square is on screen: the grid opens on posters and nothing
+    // off-screen decodes; prefers-reduced-motion keeps the posters for good
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const play = (v) => v.play().catch(() => {});
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? play(e.target) : e.target.pause())));
+        document.querySelectorAll('.sq video').forEach((v) => io.observe(v));
+      } else document.querySelectorAll('.sq video').forEach(play);
+    }
   </script>
 </body>
 </html>
