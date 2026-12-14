@@ -15,6 +15,7 @@
     "dev": "node scripts/dev.mjs",
     "new": "node scripts/new.mjs",
     "build": "node scripts/build.mjs",
+    "typecheck": "pnpm -r exec tsc --noEmit",
     "grab": "node scripts/grab.mjs",
     "preview": "vite preview --outDir dist --base /codevember-2026/"
   },
