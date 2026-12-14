@@ -1,7 +1,10 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-export const ROOT = new URL('..', import.meta.url).pathname;
+// fileURLToPath, not .pathname: a checkout under a path with spaces or on Windows
+// comes back percent-encoded / with a drive letter otherwise
+export const ROOT = fileURLToPath(new URL('..', import.meta.url));
 // NN, or NN-name for a second piece on the same day (say 04-snakes next to 04)
 export const DAY_RE = /^\d{2}(-[a-z0-9-]+)?$/;
 
